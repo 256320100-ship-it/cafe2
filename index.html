@@ -1,0 +1,774 @@
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maison Glacée | Artisan Desserts</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#fdf8f3',
+                            100: '#f8ead9',
+                            200: '#f0d2b0',
+                            300: '#e6b17d',
+                            400: '#d68c4a',
+                            500: '#c97332',
+                            600: '#b85c28',
+                            700: '#994823',
+                            800: '#7a3b20',
+                            900: '#5c2d18',
+                            950: '#33170b',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Inter"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Base & Reset */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            background-color: #fdfbf7;
+            color: #2c241b;
+            overflow-x: hidden;
+        }
+
+        /* Custom Selection */
+        ::selection {
+            background: #d68c4a;
+            color: #fff;
+        }
+
+        /* Smooth Image Loader */
+        .img-load {
+            background: linear-gradient(110deg, #f0f0f0 8%, #e0e0e0 18%, #f0f0f0 33%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s linear infinite;
+        }
+        @keyframes shimmer {
+            to { background-position-x: -200%; }
+        }
+
+        /* Ken Burns Effect (Video-like) */
+        .hero-zoom {
+            animation: kenburns 25s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite alternate;
+        }
+        @keyframes kenburns {
+            0% { transform: scale(1) translate(0, 0); }
+            100% { transform: scale(1.15) translate(-2%, -2%); }
+        }
+
+        /* Floating Animation */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        /* Reveal on Scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Gradient Text */
+        .text-gradient {
+            background: linear-gradient(135deg, #2c241b 0%, #d68c4a 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #fdfbf7; }
+        ::-webkit-scrollbar-thumb { background: #d68c4a; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #b85c28; }
+
+        /* Glassmorphism */
+        .glass {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        /* Dish Hover Effect */
+        .dish-card {
+            transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .dish-card:hover {
+            transform: translateY(-12px);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-brand-400 selection:text-white">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-500 py-4">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <a href="#" class="group flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-brand-800 flex items-center justify-center text-white font-serif text-xl font-semibold group-hover:bg-brand-600 transition-colors duration-300">
+                        M
+                    </div>
+                    <span class="font-serif text-2xl font-semibold tracking-wide text-brand-900 group-hover:text-brand-700 transition-colors">Maison Glacée</span>
+                </a>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-10">
+                    <a href="#story" class="text-sm uppercase tracking-widest text-gray-700 hover:text-brand-600 transition-colors relative group">
+                        Our Story
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-brand-500 group-hover:w-full transition-all duration-300"></span>
+                    </a>
+                    <a href="#menu" class="text-sm uppercase tracking-widest text-gray-700 hover:text-brand-600 transition-colors relative group">
+                        Menu
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-brand-500 group-hover:w-full transition-all duration-300"></span>
+                    </a>
+                    <a href="#experience" class="text-sm uppercase tracking-widest text-gray-700 hover:text-brand-600 transition-colors relative group">
+                        Experience
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-brand-500 group-hover:w-full transition-all duration-300"></span>
+                    </a>
+                    <a href="#reserve" class="px-6 py-2.5 bg-brand-800 text-white text-sm uppercase tracking-widest rounded-full hover:bg-brand-700 transition-all hover:shadow-lg hover:shadow-brand-500/30">
+                        Reserve a Table
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden relative z-50 w-10 h-10 flex flex-col justify-center items-center gap-1.5" aria-label="Menu">
+                    <span class="block w-6 h-0.5 bg-brand-900 transition-all duration-300 origin-center" id="line1"></span>
+                    <span class="block w-6 h-0.5 bg-brand-900 transition-all duration-300" id="line2"></span>
+                    <span class="block w-6 h-0.5 bg-brand-900 transition-all duration-300 origin-center" id="line3"></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="fixed inset-0 bg-brand-50/95 backdrop-blur-xl z-40 transform translate-x-full transition-transform duration-500 ease-in-out md:hidden flex flex-col justify-center items-center">
+            <div class="flex flex-col items-center gap-8">
+                <a href="#story" class="mobile-link text-3xl font-serif text-brand-900 hover:text-brand-600 transition-colors">Our Story</a>
+                <a href="#menu" class="mobile-link text-3xl font-serif text-brand-900 hover:text-brand-600 transition-colors">Menu</a>
+                <a href="#experience" class="mobile-link text-3xl font-serif text-brand-900 hover:text-brand-600 transition-colors">Experience</a>
+                <a href="#reserve" class="mobile-link mt-4 px-8 py-3 bg-brand-800 text-white rounded-full text-sm uppercase tracking-widest">Reserve</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen w-full overflow-hidden flex items-center justify-center">
+        <!-- Background Image with Ken Burns -->
+        <div class="absolute inset-0">
+            <img 
+                src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?q=80&w=2000&auto=format&fit=crop" 
+                alt="Artisan dessert" 
+                class="hero-zoom w-full h-full object-cover object-center"
+                onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg, #3e2723 0%, #1a0f0a 100%)';"
+            >
+            <!-- Overlay for readability -->
+            <div class="absolute inset-0 bg-gradient-to-b from-brand-950/70 via-brand-900/40 to-brand-950/90"></div>
+        </div>
+
+        <!-- Hero Content -->
+        <div class="relative z-10 text-center px-6 max-w-5xl mx-auto mt-16">
+            <div class="overflow-hidden mb-4">
+                <p class="hero-subtitle text-brand-200 text-sm md:text-base uppercase tracking-[0.3em] font-sans font-light mb-4 translate-y-full opacity-0" id="hero-subtitle">
+                    Since 1987 &nbsp;•&nbsp; Handcrafted Daily
+                </p>
+            </div>
+            
+            <h1 class="font-serif text-5xl md:text-7xl lg:text-8xl text-white mb-6 leading-tight drop-shadow-2xl">
+                <span class="block overflow-hidden">
+                    <span class="block translate-y-full opacity-0" id="hero-title-1">A Symphony of</span>
+                </span>
+                <span class="block overflow-hidden mt-2">
+                    <span class="block translate-y-full opacity-0 italic text-brand-200" id="hero-title-2">Chocolate</span>
+                </span>
+            </h1>
+            
+            <p class="hero-desc text-white/80 text-lg md:text-xl max-w-2xl mx-auto font-light leading-relaxed mb-10 opacity-0 translate-y-4" id="hero-desc">
+                Warm double-chocolate brownie crowned with vanilla gelato,<br class="hidden md:block">
+                threaded with artisanal dark chocolate drizzle.
+            </p>
+
+            <div class="hero-cta opacity-0 translate-y-4" id="hero-cta">
+                <a href="#menu" class="inline-flex items-center gap-3 px-8 py-4 bg-white text-brand-900 rounded-full font-medium tracking-wide hover:bg-brand-100 transition-all hover:scale-105 active:scale-95 shadow-2xl shadow-black/20">
+                    Explore the Menu
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-float">
+            <div class="w-6 h-10 rounded-full border-2 border-white/30 flex items-start justify-center p-1.5">
+                <div class="w-1 h-2 bg-white/80 rounded-full animate-bounce"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Story Section -->
+    <section id="story" class="py-24 lg:py-32 bg-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <!-- Image -->
+                <div class="reveal relative">
+                    <div class="relative rounded-2xl overflow-hidden shadow-2xl">
+                        <img 
+                            src="https://images.unsplash.com/photo-1551024506-0bccd828d307?q=80&w=800&auto=format&fit=crop" 
+                            alt="Chef crafting dessert" 
+                            class="w-full h-[500px] object-cover hover:scale-105 transition-transform duration-700"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-tr from-brand-900/30 to-transparent"></div>
+                    </div>
+                    <!-- Floating Badge -->
+                    <div class="absolute -bottom-6 -right-6 md:-right-12 bg-brand-800 text-white p-6 md:p-8 rounded-lg shadow-xl max-w-[200px]">
+                        <p class="font-serif text-4xl font-semibold">36</p>
+                        <p class="text-sm uppercase tracking-widest mt-1">Years of Excellence</p>
+                    </div>
+                </div>
+
+                <!-- Text Content -->
+                <div class="reveal">
+                    <span class="text-brand-500 uppercase tracking-[0.2em] text-xs font-semibold mb-4 block">Our Philosophy</span>
+                    <h2 class="font-serif text-4xl md:text-5xl text-brand-900 mb-6 leading-tight">
+                        Where Tradition Meets <span class="italic text-brand-600">Innovation</span>
+                    </h2>
+                    <div class="w-20 h-1 bg-brand-400 mb-8"></div>
+                    <p class="text-gray-600 leading-relaxed mb-6 text-lg font-light">
+                        Every dessert tells a story. Our legend began with a passion for transforming the world's finest cocoa into liquid poetry. We source single-origin chocolates and craft each plate as an edible canvas.
+                    </p>
+                    <p class="text-gray-600 leading-relaxed mb-10 text-lg font-light">
+                        From our humble French beginnings to the internationally acclaimed tables we set today, our commitment remains unchanged: to create moments of pure, unadulterated joy.
+                    </p>
+                    
+                    <div class="flex flex-wrap gap-8">
+                        <div>
+                            <span class="block font-serif text-3xl text-brand-800 font-semibold">100%</span>
+                            <span class="text-sm text-gray-500 uppercase tracking-wider">Natural Ingredients</span>
+                        </div>
+                        <div>
+                            <span class="block font-serif text-3xl text-brand-800 font-semibold">48h</span>
+                            <span class="text-sm text-gray-500 uppercase tracking-wider">Cold Fermentation</span>
+                        </div>
+                        <div>
+                            <span class="block font-serif text-3xl text-brand-800 font-semibold">12</span>
+                            <span class="text-sm text-gray-500 uppercase tracking-wider">Global Cocoas</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Dessert Parallax -->
+    <section class="relative h-[60vh] md:h-[80vh] overflow-hidden flex items-center justify-center">
+        <div class="absolute inset-0">
+            <img 
+                src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?q=80&w=2000&auto=format&fit=crop" 
+                alt="Exquisite dessert close-up" 
+                class="parallax-img w-full h-[130%] object-cover object-center"
+                style="transform: translateY(0); will-change: transform;"
+            >
+            <div class="absolute inset-0 bg-brand-900/40"></div>
+        </div>
+        <div class="relative z-10 text-center px-6">
+            <blockquote class="font-serif text-3xl md:text-5xl lg:text-6xl text-white max-w-4xl mx-auto leading-tight drop-shadow-lg">
+                "Chocolate is the <span class="italic text-brand-200">ultimate</span> luxury."
+            </blockquote>
+            <cite class="block mt-6 text-white/70 text-lg tracking-widest uppercase not-italic">— Jacques Torres</cite>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="py-24 lg:py-32 bg-brand-50 relative">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <span class="text-brand-500 uppercase tracking-[0.2em] text-xs font-semibold mb-4 block">The Creations</span>
+                <h2 class="font-serif text-4xl md:text-6xl text-brand-900 mb-6">Signature Desserts</h2>
+                <div class="w-20 h-1 bg-brand-400 mx-auto"></div>
+            </div>
+
+            <!-- Menu Grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-12">
+                <!-- Item 1 -->
+                <article class="dish-card group bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-shadow duration-500 reveal cursor-pointer" onclick="openDishModal(this)">
+                    <div class="relative h-72 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?q=80&w=800&auto=format&fit=crop" alt="Chocolate Bliss" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                            <span class="text-white text-sm uppercase tracking-widest">View Details</span>
+                        </div>
+                        <span class="absolute top-4 right-4 bg-brand-600 text-white text-xs px-3 py-1 rounded-full uppercase tracking-wider">Bestseller</span>
+                    </div>
+                    <div class="p-6 md:p-8">
+                        <h3 class="font-serif text-2xl text-brand-900 mb-2 group-hover:text-brand-600 transition-colors">Double Chocolate Bliss</h3>
+                        <p class="text-gray-500 text-sm leading-relaxed mb-6">
+                            Warm brownie, vanilla bean gelato, house-made chocolate drizzle, and a hint of sea salt flakes.
+                        </p>
+                        <div class="flex justify-between items-center border-t border-gray-100 pt-4">
+                            <span class="font-serif text-xl text-brand-800">$16</span>
+                            <button class="text-sm uppercase tracking-widest text-brand-600 font-semibold hover:text-brand-800 transition-colors flex items-center gap-2">
+                                Add to Order 
+                                <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Item 2 -->
+                <article class="dish-card group bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-shadow duration-500 reveal cursor-pointer" onclick="openDishModal(this)" style="transition-delay: 100ms;">
+                    <div class="relative h-72 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?q=80&w=800&auto=format&fit=crop" alt="Tiramisu" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                            <span class="text-white text-sm uppercase tracking-widest">View Details</span>
+                        </div>
+                    </div>
+                    <div class="p-6 md:p-8">
+                        <h3 class="font-serif text-2xl text-brand-900 mb-2 group-hover:text-brand-600 transition-colors">Classic Tiramisu</h3>
+                        <p class="text-gray-500 text-sm leading-relaxed mb-6">
+                            Espresso-soaked ladyfingers, mascarpone cream, and a dusting of Valrhona cocoa powder.
+                        </p>
+                        <div class="flex justify-between items-center border-t border-gray-100 pt-4">
+                            <span class="font-serif text-xl text-brand-800">$14</span>
+                            <button class="text-sm uppercase tracking-widest text-brand-600 font-semibold hover:text-brand-800 transition-colors flex items-center gap-2">
+                                Add to Order 
+                                <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Item 3 -->
+                <article class="dish-card group bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-shadow duration-500 reveal cursor-pointer" onclick="openDishModal(this)" style="transition-delay: 200ms;">
+                    <div class="relative h-72 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?q=80&w=800&auto=format&fit=crop" alt="Lava Cake" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                            <span class="text-white text-sm uppercase tracking-widest">View Details</span>
+                        </div>
+                        <span class="absolute top-4 right-4 bg-amber-500 text-white text-xs px-3 py-1 rounded-full uppercase tracking-wider">Seasonal</span>
+                    </div>
+                    <div class="p-6 md:p-8">
+                        <h3 class="font-serif text-2xl text-brand-900 mb-2 group-hover:text-brand-600 transition-colors">Guava Lava</h3>
+                        <p class="text-gray-500 text-sm leading-relaxed mb-6">
+                            Warm guava cake oozing with passion fruit center, served with coconut sorbet.
+                        </p>
+                        <div class="flex justify-between items-center border-t border-gray-100 pt-4">
+                            <span class="font-serif text-xl text-brand-800">$18</span>
+                            <button class="text-sm uppercase tracking-widest text-brand-600 font-semibold hover:text-brand-800 transition-colors flex items-center gap-2">
+                                Add to Order 
+                                <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="text-center mt-16 reveal">
+                <a href="#" class="inline-block px-10 py-4 border-2 border-brand-800 text-brand-800 rounded-full font-medium tracking-widest uppercase hover:bg-brand-800 hover:text-white transition-all duration-300">
+                    View Full Menu
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video / Experience Section -->
+    <section id="experience" class="py-24 bg-brand-900 text-white relative overflow-hidden">
+        <!-- Decorative Elements -->
+        <div class="absolute top-0 left-0 w-96 h-96 bg-brand-600/20 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2"></div>
+        <div class="absolute bottom-0 right-0 w-96 h-96 bg-brand-500/10 rounded-full blur-3xl translate-x-1/2 translate-y-1/2"></div>
+
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="reveal">
+                    <span class="text-brand-300 uppercase tracking-[0.2em] text-xs font-semibold mb-4 block">The Art of Plating</span>
+                    <h2 class="font-serif text-4xl md:text-5xl mb-8 leading-tight">Crafted with <span class="italic text-brand-300">passion</span> and precision</h2>
+                    <p class="text-brand-100/80 text-lg leading-relaxed mb-8 font-light">
+                        Watch our pastry chefs transform raw ingredients into edible masterpieces. Each plate is a composition of texture, temperature, and taste designed to captivate all senses.
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center flex-shrink-0">
+                                <svg class="w-5 h-5 text-brand-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                            </div>
+                            <div>
+                                <h4 class="font-serif text-xl mb-1">Farm to Plate</h4>
+                                <p class="text-brand-100/70 font-light text-sm">Locally sourced dairy and seasonal fruits partner with rare global cocoas.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center flex-shrink-0">
+                                <svg class="w-5 h-5 text-brand-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            </div>
+                            <div>
+                                <h4 class="font-serif text-xl mb-1">Made Daily</h4>
+                                <p class="text-brand-100/70 font-light text-sm">Fresh pastries emerge from our ovens every morning at dawn.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Video Placeholder / Interactive -->
+                <div class="reveal relative">
+                    <div class="relative rounded-2xl overflow-hidden shadow-2xl aspect-video group cursor-pointer border-4 border-white/10" onclick="playVideo(this)">
+                        <img 
+                            src="https://images.unsplash.com/photo-1542426047-1bb34c5a1c4c?q=80&w=800&auto=format&fit=crop" 
+                            alt="Chef preparing dessert" 
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                        >
+                        <!-- Play Button -->
+                        <div class="absolute inset-0 flex items-center justify-center bg-black/20 group-hover:bg-black/40 transition-colors duration-300">
+                            <button class="w-20 h-20 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center group-hover:scale-110 transition-transform duration-300 border border-white/30">
+                                <svg class="w-8 h-8 text-white ml-1" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M8 5v14l11-7z"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <!-- Time Display -->
+                        <div class="absolute bottom-4 right-4 bg-black/50 text-white text-xs px-2 py-1 rounded backdrop-blur-md">
+                            02:24
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reservation / Contact CTA -->
+    <section id="reserve" class="py-20 relative">
+        <div class="max-w-4xl mx-auto px-6 lg:px-8 text-center reveal">
+            <h2 class="font-serif text-4xl md:text-5xl text-brand-900 mb-6">Reserve Your <span class="italic text-brand-600">Experience</span></h2>
+            <p class="text-gray-600 text-lg mb-10 font-light max-w-2xl mx-auto">
+                Join us for an unforgettable evening. Secure your table and let us curate a dessert journey tailored just for you.
+            </p>
+            
+            <form class="max-w-md mx-auto space-y-4" onsubmit="handleReservation(event)">
+                <div class="grid grid-cols-2 gap-4">
+                    <input type="text" placeholder="Name" required class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none transition-all">
+                    <input type="email" placeholder="Email" required class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none transition-all">
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <input type="date" required class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none transition-all text-sm">
+                    <select class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none transition-all text-sm">
+                        <option>2 Guests</option>
+                        <option>3 Guests</option>
+                        <option>4 Guests</option>
+                        <option>5+ Guests</option>
+                    </select>
+                </div>
+                <textarea placeholder="Special requests (allergies, celebrations...)" rows="3" class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none transition-all resize-none"></textarea>
+                <button type="submit" class="w-full bg-brand-800 text-white px-8 py-4 rounded-full font-medium tracking-widest uppercase hover:bg-brand-700 transition-all hover:shadow-lg hover:shadow-brand-500/30 transform hover:-translate-y-0.5">
+                    Confirm Reservation
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-brand-950 text-white pt-20 pb-10">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-12 mb-16">
+                <div class="md:col-span-2">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 rounded-full bg-brand-700 flex items-center justify-center text-white font-serif text-xl">M</div>
+                        <span class="font-serif text-2xl font-semibold tracking-wide">Maison Glacée</span>
+                    </div>
+                    <p class="text-brand-200/60 leading-relaxed max-w-md font-light">
+                        We believe every dessert is a finished work of art. Our kitchen is the studio, and our guests are the critics.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="font-serif text-lg mb-6 text-brand-300">Hours</h4>
+                    <ul class="space-y-3 text-sm text-brand-200/70 font-light">
+                        <li>Mon - Thu: 11am – 10pm</li>
+                        <li>Fri - Sat: 11am – 12am</li>
+                        <li>Sunday: 10am – 8pm</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-serif text-lg mb-6 text-brand-300">Contact</h4>
+                    <ul class="space-y-3 text-sm text-brand-200/70 font-light">
+                        <li>42 Rue de la Glace</li>
+                        <li>Paris, 75004</li>
+                        <li>+33 1 42 00 00 00</li>
+                        <li>hello@maisonglacee.com</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-brand-200/40 text-sm">© 2024 Maison Glacée. All rights reserved.</p>
+                <div class="flex gap-6">
+                    <a href="#" class="text-brand-200/40 hover:text-white transition-colors text-sm uppercase tracking-wider">Instagram</a>
+                    <a href="#" class="text-brand-200/40 hover:text-white transition-colors text-sm uppercase tracking-wider">Facebook</a>
+                    <a href="#" class="text-brand-200/40 hover:text-white transition-colors text-sm uppercase tracking-wider">Twitter</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Feedback Toast -->
+    <div id="toast" class="fixed bottom-8 right-8 bg-brand-800 text-white px-6 py-4 rounded-lg shadow-2xl transform translate-y-20 opacity-0 transition-all duration-500 z-50 flex items-center gap-3">
+        <svg class="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+        <span id="toast-message" class="text-sm font-medium">Item added to order</span>
+    </div>
+
+    <!-- Modal -->
+    <div id="dish-modal" class="fixed inset-0 z-[100] hidden">
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm transition-opacity opacity-0" id="modal-backdrop"></div>
+        <div class="absolute inset-0 flex items-center justify-center p-4 pointer-events-none">
+            <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl transform scale-95 opacity-0 transition-all duration-300 pointer-events-auto" id="modal-content">
+                <!-- Content injected via JS -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- Navigation Scroll Effect ---
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('glass', 'shadow-sm');
+                navbar.classList.remove('bg-transparent');
+                navbar.classList.add('bg-white/80');
+            } else {
+                navbar.classList.remove('glass', 'shadow-sm', 'bg-white/80');
+                navbar.classList.add('bg-transparent');
+            }
+        });
+
+        // --- Mobile Menu ---
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const line1 = document.getElementById('line1');
+        const line2 = document.getElementById('line2');
+        const line3 = document.getElementById('line3');
+        let menuOpen = false;
+
+        mobileBtn.addEventListener('click', () => {
+            menuOpen = !menuOpen;
+            if (menuOpen) {
+                mobileMenu.classList.remove('translate-x-full');
+                line1.classList.add('rotate-45', 'translate-y-2');
+                line2.classList.add('opacity-0');
+                line3.classList.add('-rotate-45', '-translate-y-2');
+                document.body.style.overflow = 'hidden';
+            } else {
+                mobileMenu.classList.add('translate-x-full');
+                line1.classList.remove('rotate-45', 'translate-y-2');
+                line2.classList.remove('opacity-0');
+                line3.classList.remove('-rotate-45', '-translate-y-2');
+                document.body.style.overflow = '';
+            }
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                menuOpen = false;
+                mobileMenu.classList.add('translate-x-full');
+                line1.classList.remove('rotate-45', 'translate-y-2');
+                line2.classList.remove('opacity-0');
+                line3.classList.remove('-rotate-45', '-translate-y-2');
+                document.body.style.overflow = '';
+            });
+        });
+
+        // --- Hero Entrance Animation ---
+        window.addEventListener('load', () => {
+            const tl = [
+                { id: 'hero-title-1', delay: 300 },
+                { id: 'hero-title-2', delay: 600 },
+                { id: 'hero-subtitle', delay: 0 },
+                { id: 'hero-desc', delay: 800 },
+                { id: 'hero-cta', delay: 1100 }
+            ];
+
+            tl.forEach(item => {
+                setTimeout(() => {
+                    const el = document.getElementById(item.id);
+                    if (el) {
+                        el.style.transition = 'all 1s cubic-bezier(0.16, 1, 0.3, 1)';
+                        el.classList.remove('translate-y-full', 'translate-y-4', 'opacity-0');
+                    }
+                }, item.delay);
+            });
+        });
+
+        // --- Intersection Observer for Scroll Reveals ---
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => {
+            revealObserver.observe(el);
+        });
+
+        // --- Parallax Effect ---
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallax = document.querySelector('.parallax-img');
+            if (parallax) {
+                const offset = scrolled * 0.3;
+                parallax.style.transform = `translateY(${offset}px)`;
+            }
+        });
+
+        // --- Toast Functionality ---
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const msgEl = document.getElementById('toast-message');
+            msgEl.textContent = message;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        // --- Reservation Handler ---
+        function handleReservation(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            const originalText = btn.textContent;
+            btn.textContent = 'Reserving...';
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                btn.textContent = 'Reserved!';
+                btn.classList.remove('bg-brand-800', 'hover:bg-brand-700');
+                btn.classList.add('bg-green-600');
+                showToast('Table reserved successfully!');
+                setTimeout(() => {
+                    e.target.reset();
+                    btn.textContent = originalText;
+                    btn.classList.add('bg-brand-800', 'hover:bg-brand-700');
+                    btn.classList.remove('bg-green-600');
+                    btn.disabled = false;
+                }, 2000);
+            }, 1000);
+        }
+
+        // --- Add to Order Handler ---
+        document.querySelectorAll('.dish-card button').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation(); // Prevent modal from opening
+                const card = btn.closest('.dish-card');
+                const name = card.querySelector('h3').textContent;
+                showToast(`${name} added to your order`);
+            });
+        });
+
+        // --- Modal System ---
+        const modal = document.getElementById('dish-modal');
+        const modalBackdrop = document.getElementById('modal-backdrop');
+        const modalContent = document.getElementById('modal-content');
+
+        function openDishModal(cardElement) {
+            // Extract data from card
+            const imgSrc = cardElement.querySelector('img').src;
+            const title = cardElement.querySelector('h3').textContent;
+            const desc = cardElement.querySelector('p').textContent;
+            const price = cardElement.querySelector('.font-serif.text-xl').textContent;
+
+            modalContent.innerHTML = `
+                <div class="relative">
+                    <button onclick="closeDishModal()" class="absolute top-4 right-4 z-20 w-10 h-10 bg-black/20 backdrop-blur-md rounded-full flex items-center justify-center text-white hover:bg-brand-600 transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                    </button>
+                    <img src="${imgSrc}" alt="${title}" class="w-full h-64 object-cover rounded-t-2xl">
+                    <div class="p-8">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="font-serif text-3xl text-brand-900">${title}</h3>
+                            <span class="font-serif text-2xl text-brand-600">${price}</span>
+                        </div>
+                        <div class="w-12 h-0.5 bg-brand-400 mb-6"></div>
+                        <p class="text-gray-600 leading-relaxed mb-8 font-light">${desc}</p>
+                        
+                        <h4 class="font-semibold text-brand-900 mb-3 text-sm uppercase tracking-wider">Ingredients</h4>
+                        <div class="flex flex-wrap gap-2 mb-8">
+                            <span class="px-3 py-1 bg-brand-50 text-brand-700 text-xs rounded-full border border-brand-100">Artisanal Chocolate</span>
+                            <span class="px-3 py-1 bg-brand-50 text-brand-700 text-xs rounded-full border border-brand-100">Vanilla Bean</span>
+                            <span class="px-3 py-1 bg-brand-50 text-brand-700 text-xs rounded-full border border-brand-100">Fresh Cream</span>
+                            <span class="px-3 py-1 bg-brand-50 text-brand-700 text-xs rounded-full border border-brand-100">Sea Salt</span>
+                        </div>
+                        
+                        <button onclick="addToOrderFromModal('${title}')" class="w-full py-4 bg-brand-800 text-white rounded-full font-medium tracking-widest uppercase hover:bg-brand-700 transition-all">
+                            Add to Order
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            modal.classList.remove('hidden');
+            modalBackdrop.classList.remove('opacity-0');
+            modalContent.classList.remove('scale-95', 'opacity-0');
+            modalContent.classList.add('scale-100', 'opacity-100');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeDishModal() {
+            modalBackdrop.classList.add('opacity-0');
+            modalContent.classList.remove('scale-100', 'opacity-100');
+            modalContent.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                document.body.style.overflow = '';
+            }, 300);
+        }
+
+        function addToOrderFromModal(name) {
+            showToast(`${name} added to your order`);
+            closeDishModal();
+        }
+
+        modalBackdrop.addEventListener('click', closeDishModal);
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+                closeDishModal();
+            }
+        });
+
+        function playVideo(element) {
+            // Simulate video playback interaction
+            showToast('Video experience starting...');
+            element.querySelector('img').classList.add('scale-105');
+            setTimeout(() => {
+                element.querySelector('img').classList.remove('scale-105');
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
